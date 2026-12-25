@@ -16,13 +16,16 @@ defaults:
 jobs:
   test-bot:
     strategy:
+      fail-fast: false
       matrix:
         os: [ macos-26 ]
         include:
           - os: ubuntu-latest
-            container:
+            container: &linux
               image: ghcr.io/homebrew/brew:main
               options: --privileged
+          - os: ubuntu-24.04-arm
+            container: *linux
     runs-on: ${{ matrix.os }}
     container: ${{ fromJSON(toJSON(matrix.container)) }} # zizmor: ignore[unpinned-images]
     permissions:
